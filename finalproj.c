@@ -66,7 +66,7 @@ int main(void)
 
 void addToOrder()
 {
-    int choice, item, quantity = 0;
+    int choice = 0, item = 0, quantity = 0;
     int addingItem = 1;
 
     while (addingItem)
@@ -79,6 +79,13 @@ void addToOrder()
         printf("0) Exit\n\n");
         printf("Enter choice: ");
         gScanVal = scanf("%d", &choice);
+
+        if (gScanVal != 1)
+        {
+            printf("Invalid input! Please try again.\n");
+            checkScanBuffer();
+            continue;
+        }
 
         if (choice == 0)
         {
@@ -96,7 +103,7 @@ void addToOrder()
             printf("Choose a food item: ");
             gScanVal = scanf("%d", &item);
 
-            if (item < 1 || item > FOOD_COUNT)
+            if (gScanVal != 1 || item < 1 || item > FOOD_COUNT)
             {
                 printf("Invalid food choice!\n");
                 continue;
@@ -105,7 +112,7 @@ void addToOrder()
             printf("How many would you like? ");
             gScanVal = scanf("%d", &quantity);
 
-            if (quantity <= 0)
+            if (gScanVal != 1 || quantity <= 0)
             {
                 printf("Invalid quantity!\n");
                 continue;
@@ -126,7 +133,7 @@ void addToOrder()
             printf("Choose a drink: ");
             gScanVal = scanf("%d", &item);
 
-            if (item < 1 || item > DRINK_COUNT)
+            if (gScanVal != 1 || item < 1 || item > DRINK_COUNT)
             {
                 printf("Invalid drink choice!\n");
                 continue;
@@ -135,7 +142,7 @@ void addToOrder()
             printf("How many would you like? ");
             gScanVal = scanf("%d", &quantity);
 
-            if (quantity <= 0)
+            if (gScanVal != 1 || quantity <= 0)
             {
                 printf("Invalid quantity!\n");
                 continue;
@@ -192,7 +199,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
     }
 
     printf("0) Exit\n\n");
-    int opt;
+    int opt = 0;
     gScanVal = scanf("%d", &opt);
 
     if (opt == 0)
@@ -363,6 +370,6 @@ void checkScanBuffer()
     if(gScanVal != 1)
     {
         char dummyChar[50];
-        gScanVal = scanf("%s", dummyChar);
+        gScanVal = scanf("%49s", dummyChar);
     }
 }
