@@ -236,6 +236,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
         printf("\nEnter new quantity of %s: ", itemNames[itemIdx]);
         int newQuantity = -1;
         gScanVal = scanf("%d", &newQuantity);
+        checkScanBuffer();
         if (newQuantity >= 0)
         {
             itemQuantities[itemIdx] = newQuantity;
@@ -257,6 +258,7 @@ void editOrder()
         printf("\nWould you like to edit amount of food or drinks?\n1) Food\n2) Drinks\n0) Exit\n\n");
         int opt = 0;
         gScanVal = scanf("%d", &opt);
+        checkScanBuffer();
 
         switch (opt)
         {
