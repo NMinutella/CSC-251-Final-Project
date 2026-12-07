@@ -173,6 +173,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
 {
     int optCount = 0;
 
+    // Count non-zero quantity items.
     for (int i = 0; i < itemCount; ++i)
     {
         if (itemQuantities[i] == 0) continue;
@@ -180,17 +181,19 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
         break;
     }
 
+    // If there are no non-zero quantity items return and don't loop.
     if (optCount == 0)
     {
         printf("\nThere are no %ss in your order.\n", itemType);
         return false;
     }
 
+    // Print header
     printf("\nEdit quantity of %s\n", itemType);
-
-    optCount = 0;
     printf("     Item           Quantity   Total Price\n");
+    optCount = 0;
 
+    // Print options with appropriate number of option.
     for (int i = 0; i < itemCount; ++i)
     {
         if (itemQuantities[i] == 0)
@@ -199,8 +202,11 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
     }
 
     printf("0) Exit\n\n");
+
+    // Read user-input
     int opt = 0;
     gScanVal = scanf("%d", &opt);
+    checkScanBuffer();
 
     if (opt == 0)
         return false;
@@ -208,6 +214,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
     int itemIdx = -1;
     optCount = 0;
 
+    // Figure out which item the option refers to.
     for (int i = 0; i < itemCount; ++i)
     {
         if (itemQuantities[i] == 0)
@@ -225,6 +232,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
     }
     else
     {
+        // Request and then set a new quantity.
         printf("\nEnter new quantity of %s: ", itemNames[itemIdx]);
         int newQuantity = -1;
         gScanVal = scanf("%d", &newQuantity);
@@ -238,8 +246,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
         }
     }
 
-    checkScanBuffer();
-
+    // Return true, meaning loop this function again.
     return true;
 }
 
@@ -254,11 +261,14 @@ void editOrder()
         switch (opt)
         {
             case 0:
+                // Exit function
                 return;
             case 1:
+                // While loop calling editItems while it returns true.
                 while (editItems("Food", FOOD_NAMES, FOOD_PRICES, foodQuantities, FOOD_COUNT));
                 break;
             case 2:
+                // While loop calling editItems while it returns true.
                 while (editItems("Drink", DRINK_NAMES, DRINK_PRICES, drinkQuantities, DRINK_COUNT));
                 break;
             default:
