@@ -204,7 +204,7 @@ bool editItems(const char *itemType, const char *itemNames[], float itemPrices[]
     printf("0) Exit\n\n");
 
     // Read user-input
-    int opt = __INT_MAX__;
+    int opt = -1;
     gScanVal = scanf("%d", &opt);
     checkScanBuffer();
 
@@ -256,7 +256,7 @@ void editOrder()
     while(true)
     {
         printf("\nWould you like to edit amount of food or drinks?\n1) Food\n2) Drinks\n0) Exit\n\n");
-        int opt = __INT_MAX__;
+        int opt = -1;
         gScanVal = scanf("%d", &opt);
         checkScanBuffer();
 
